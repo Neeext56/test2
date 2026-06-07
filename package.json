@@ -1,22 +1,41 @@
 {
-  "name": "my-app",
+  "name": "professional-fund-management-platform",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node prisma/sync-admin.js && node scripts/free-port.js 3000 && next dev -p 3000",
+    "stop": "node scripts/free-port.js 3000",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:seed": "node prisma/seed.js",
+    "admin:sync": "node prisma/sync-admin.js"
   },
   "dependencies": {
+    "@prisma/client": "^5.8.0",
+    "@tanstack/react-query": "^5.0.0",
+    "bcrypt": "^5.1.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.499.0",
     "next": "16.2.7",
+    "next-auth": "^4.24.14",
+    "next-themes": "^0.2.1",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-hot-toast": "^2.4.0",
+    "recharts": "^2.10.0",
+    "tailwind-merge": "^3.6.0",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/bcrypt": "^6.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "prisma": "^5.8.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

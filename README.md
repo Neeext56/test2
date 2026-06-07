@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Professional Fund Management Platform
 
-## Getting Started
+A modern full-stack SaaS-style fund management application built with Next.js 16, TypeScript, Tailwind CSS, Prisma, PostgreSQL, NextAuth, React Query, Recharts, and Zod.
 
-First, run the development server:
+## Features
+
+- Email/password authentication with hashed passwords using bcrypt
+- Admin and user roles with protected routes and role-based access
+- User registration and login pages
+- Admin dashboard with user management, asset control, and audit logs
+- Flexible asset system with amount and asset name
+- Responsive dashboard layout with dark/light theme support
+- Search, filter, loading states, modal interactions, and toast notifications
+
+## Setup
+
+1. Copy environment variables:
+
+```bash
+cp .env.example .env
+```
+
+2. Update `.env` with your PostgreSQL connection string and a secure `NEXTAUTH_SECRET`.
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Generate Prisma client and apply the schema:
+
+```bash
+npm run prisma:generate
+npm run prisma:migrate
+```
+
+5. Seed the database:
+
+```bash
+npm run prisma:seed
+```
+
+6. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Admin access
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All admin access is under `/adminIRL` (not linked from the public site). Log in there — once signed in, the dashboard appears on the same page. Sub-pages: `/adminIRL/users`, `/adminIRL/activity`, `/adminIRL/settings`.
 
-## Learn More
+Set your private admin credentials in `.env`:
 
-To learn more about Next.js, take a look at the following resources:
+- `ADMIN_EMAIL` — email used to sign in
+- `ADMIN_USERNAME` — username also accepted at login
+- `ADMIN_PASSWORD` — your secret password (only stored hashed in the database)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+After changing admin credentials, sync them to the database:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run prisma:seed
+```
 
-## Deploy on Vercel
+## Demo user account
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- User: `alex@gmail.com` / `User1234!`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project structure
+
+- `src/app` — application pages and API routes
+- `src/components` — UI components and dashboard layouts
+- `src/lib` — shared helpers, Prisma client, auth config, and fetch utilities
+- `prisma` — database schema, migrations, and seed script
+
+## Notes
+
+- Admin and secure API routes are protected with `middleware.ts`
+- Authentication is powered by NextAuth credentials with JWT sessions
+- Validation uses Zod both client-side and server-side
+- React Query is used for data fetching, caching, and mutation management
