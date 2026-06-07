@@ -3,6 +3,14 @@ import { NextAuthOptions } from "next-auth";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcrypt";
 
+if (!process.env.NEXTAUTH_SECRET) {
+  throw new Error("Missing required environment variable NEXTAUTH_SECRET");
+}
+
+if (!process.env.NEXTAUTH_URL) {
+  throw new Error("Missing required environment variable NEXTAUTH_URL");
+}
+
 export const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt",

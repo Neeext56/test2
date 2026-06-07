@@ -20,7 +20,7 @@ A modern full-stack SaaS-style fund management application built with Next.js 16
 cp .env.example .env
 ```
 
-2. Update `.env` with your PostgreSQL connection string and a secure `NEXTAUTH_SECRET`.
+2. Update `.env` with your PostgreSQL connection string, a secure `NEXTAUTH_SECRET`, and the correct `NEXTAUTH_URL` for your deployment.
 
 3. Install dependencies:
 
