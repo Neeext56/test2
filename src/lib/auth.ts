@@ -7,9 +7,17 @@ if (!process.env.NEXTAUTH_SECRET) {
   throw new Error("Missing required environment variable NEXTAUTH_SECRET");
 }
 
-if (!process.env.NEXTAUTH_URL) {
-  throw new Error("Missing required environment variable NEXTAUTH_URL");
+const nextAuthUrl =
+  process.env.NEXTAUTH_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined);
+
+if (!nextAuthUrl) {
+  throw new Error(
+    "Missing required environment variable NEXTAUTH_URL. Set NEXTAUTH_URL to your deployment URL."
+  );
 }
+
+process.env.NEXTAUTH_URL = nextAuthUrl;
 
 export const authOptions: NextAuthOptions = {
   session: {
