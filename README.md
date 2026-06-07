@@ -76,6 +76,20 @@ npm run prisma:seed
 - `src/lib` — shared helpers, Prisma client, auth config, and fetch utilities
 - `prisma` — database schema, migrations, and seed script
 
+## Vercel deployment
+
+1. Import the GitHub repo into Vercel.
+2. In Vercel project settings, add these environment variables:
+   - `DATABASE_URL`
+   - `NEXTAUTH_SECRET`
+   - `NEXTAUTH_URL`
+   - `ADMIN_EMAIL`
+   - `ADMIN_USERNAME`
+   - `ADMIN_PASSWORD`
+3. Leave the build command as `npm run build` (or Vercel will use it automatically).
+
+> `netlify.toml` is ignored by Vercel and does not affect deployment.
+
 ## Notes
 
 - Admin and secure API routes are protected with `middleware.ts`

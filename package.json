@@ -6,6 +6,8 @@
     "dev": "node prisma/sync-admin.js && node scripts/free-port.js 3000 && next dev -p 3000",
     "stop": "node scripts/free-port.js 3000",
     "build": "next build",
+    "vercel-build": "npm run build",
+    "postinstall": "prisma generate",
     "start": "next start",
     "lint": "tsc --noEmit",
     "prisma:generate": "prisma generate",
